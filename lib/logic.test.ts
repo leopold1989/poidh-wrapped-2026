@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { formatEth, parseWei } from "./format";
 import { bountyDataUrl } from "./chains";
+import { cardPixelSize } from "./draw-card";
 import { normalizeAccount } from "./poidh";
+import { parseRoute } from "./route";
 import { buildWrap } from "./summarize";
+import { withBase } from "./constants";
 import { inYear, toUnix, YEAR_END, YEAR_START } from "./time";
 import type { NormalizedAccount } from "./types";
 
@@ -247,4 +250,29 @@ test("normalizer keeps the three live chains", () => {
   assert.equal(account.claims[0]?.dataUrl, "https://poidh.xyz/base/bounty/1452/data");
   assert.equal(account.skipped, 1);
   assert.equal(account.commentTimes[0]! > YEAR_START, true);
+});
+
+test("pages routes keep the project base path", () => {
+  assert.equal(withBase("/"), "/poidh-wrapped-2026/");
+  assert.equal(withBase("/wrap/vitalik.eth"), "/poidh-wrapped-2026/wrap/vitalik.eth/");
+  assert.deepEqual(parseRoute("/poidh-wrapped-2026/"), { kind: "home" });
+  assert.deepEqual(parseRoute("/poidh-wrapped-2026/wrap/vitalik.eth"), {
+    kind: "wrap",
+    query: "vitalik.eth",
+  });
+  assert.deepEqual(parseRoute("/poidh-wrapped-2026/wrap/vitalik.eth/"), {
+    kind: "wrap",
+    query: "vitalik.eth",
+  });
+  assert.deepEqual(
+    parseRoute("/poidh-wrapped-2026/wrap/0x10fc964ef70c8467cd8c53e9ed9347422adf96a8/"),
+    { kind: "wrap", query: "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8" },
+  );
+  assert.deepEqual(parseRoute("/poidh-wrapped-2026/", "?q=vitalik.eth"), {
+    kind: "wrap",
+    query: "vitalik.eth",
+  });
+  assert.deepEqual(parseRoute("/poidh-wrapped-2026/missing"), { kind: "home" });
+  assert.deepEqual(cardPixelSize("landscape"), { width: 1200, height: 630 });
+  assert.deepEqual(cardPixelSize("story"), { width: 1080, height: 1920 });
 });

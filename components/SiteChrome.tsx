@@ -1,12 +1,13 @@
-import { BOUNTY_LABEL, BOUNTY_URL, REPO_URL } from "@/lib/constants";
+import { AppLink } from "@/components/AppLink";
+import { BOUNTY_LABEL, BOUNTY_URL, REPO_URL, withBase } from "@/lib/constants";
 
 export function SiteHeader() {
   return (
     <header className="top">
-      <a className="brand" href="/">
+      <AppLink className="brand" href={withBase("/")}>
         <span className="mark">p</span>
         poidh wrapped
-      </a>
+      </AppLink>
       <nav className="top-nav">
         <a href={BOUNTY_URL} target="_blank" rel="noreferrer">
           {BOUNTY_LABEL}
@@ -29,7 +30,7 @@ export function SiteFooter() {
         </a>
         . Code on{" "}
         <a href={REPO_URL} target="_blank" rel="noreferrer">
-          Origin
+          GitHub
         </a>
         .
       </p>

@@ -16,10 +16,7 @@ async function readJson(url: string, timeoutMs: number): Promise<unknown> {
   const hit = responseCache.get(url);
   if (hit && Date.now() - hit.at < RESPONSE_TTL_MS) return hit.body;
   const response = await fetch(url, {
-    headers: {
-      accept: "application/json",
-      "user-agent": "poidh-wrapped/1.0",
-    },
+    headers: { accept: "application/json" },
     cache: "no-store",
     signal: AbortSignal.timeout(timeoutMs),
   });

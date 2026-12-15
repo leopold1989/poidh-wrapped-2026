@@ -1,5 +1,4 @@
 import { getAddress, isAddress } from "viem";
-import { cache } from "react";
 import { looksLikeEns, lookupEnsName, resolveEnsName } from "./ens";
 import { inYear } from "./time";
 import { fetchAccountBundle, fetchPrize, mapPool } from "./poidh";
@@ -22,7 +21,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
   });
 }
 
-export const getWrap = cache(async function getWrap(raw: string): Promise<WrapResult> {
+export async function getWrap(raw: string): Promise<WrapResult> {
   const input = raw.trim();
   if (!input || input.length > 300) {
     return {
@@ -113,4 +112,4 @@ export const getWrap = cache(async function getWrap(raw: string): Promise<WrapRe
       prizes,
     }),
   };
-});
+}

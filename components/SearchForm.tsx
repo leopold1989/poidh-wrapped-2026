@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { withBase } from "@/lib/constants";
+import { navigate } from "@/lib/nav";
 
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ENS = /^(?:[a-z0-9-]{1,63}\.)+[a-z]{2,}$/i;
@@ -28,11 +30,16 @@ export function SearchForm({
       return;
     }
     event.preventDefault();
-    window.location.assign(`/wrap/${encodeURIComponent(next)}`);
+    navigate(`/wrap/${encodeURIComponent(next)}`);
   }
 
   return (
-    <form className={compact ? "search compact" : "search"} action="/wrap" method="get" onSubmit={onSubmit}>
+    <form
+      className={compact ? "search compact" : "search"}
+      action={withBase("/")}
+      method="get"
+      onSubmit={onSubmit}
+    >
       <label htmlFor="wallet">{compact ? "Another wallet" : "Wallet address or ENS name"}</label>
       <div className="search-row">
         <input

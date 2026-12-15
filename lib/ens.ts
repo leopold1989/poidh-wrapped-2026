@@ -4,9 +4,9 @@ import { normalize } from "viem/ens";
 
 const RPCS = [
   "https://ethereum.publicnode.com",
-  "https://eth.llamarpc.com",
   "https://cloudflare-eth.com",
   "https://1rpc.io/eth",
+  "https://eth.llamarpc.com",
 ];
 
 const client = createPublicClient({

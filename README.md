@@ -6,7 +6,9 @@ Built for [poidh bounty #1592](https://poidh.xyz/base/bounty/1592).
 
 Source: https://github.com/leopold1989/poidh-wrapped-2026
 
-No wallet connection. No signatures. No API key.
+Live site: https://leopold1989.github.io/poidh-wrapped-2026/
+
+No wallet connection. No signatures. No API key. The page is static. Your browser reads poidh's public JSON and resolves ENS itself.
 
 ## Run it
 
@@ -16,7 +18,9 @@ npm test
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000/poidh-wrapped-2026/
+
+`npm run build` writes the static site to `out/`. GitHub Actions publishes that folder to GitHub Pages.
 
 ## How the numbers are counted
 
@@ -53,7 +57,7 @@ The window is **1 January 2026 00:00 UTC** through **31 December 2026**, exclusi
 
 Each bounty and claim links to its page on poidh.xyz. Claims live on the bounty page; poidh does not publish a separate claim URL.
 
-ENS names are resolved on Ethereum mainnet with public RPCs (`ethereum.publicnode.com`, `eth.llamarpc.com`, `cloudflare-eth.com`, `1rpc.io/eth`) through viem. No API key.
+ENS names are resolved in the browser on Ethereum mainnet with public RPCs (`ethereum.publicnode.com`, `cloudflare-eth.com`, `1rpc.io/eth`, `eth.llamarpc.com`) through viem. No API key.
 
 ### Limit
 
@@ -61,10 +65,7 @@ The account feed dates a contribution by the **bounty's** `createdAt`, not by a 
 
 ## Share images
 
-- `GET /card/og` is the app card (1200×630) and references bounty #1592.
-- `GET /card/<address>/landscape` is the wallet card for X and Farcaster (1200×630).
-- `GET /card/<address>/story` is a 1080×1920 story card.
-- Add `?download=1` to download the PNG.
+On a wallet page the browser draws two PNGs from that wallet's totals. Download 1200×630 for X and Farcaster, or the 1080×1920 story card. Nothing is rendered on a server.
 
 ## License
 
