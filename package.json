@@ -1,0 +1,28 @@
+{
+  "name": "poidh-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, read-only 2026 year in review for poidh wallets on Ethereum, Arbitrum, and Base.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test lib/logic.test.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "postcss": "8.5.35"
+  }
+}
