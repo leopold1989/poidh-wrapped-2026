@@ -4,7 +4,7 @@ A free, read-only year in review for [poidh](https://poidh.xyz). Enter a wallet 
 
 Built for [poidh bounty #1592](https://poidh.xyz/base/bounty/1592).
 
-Source: https://origin.cursor.com/git/lwu425744/poidh-wrapped-2026.git
+Source: https://github.com/leopold1989/poidh-wrapped-2026
 
 No wallet connection. No signatures. No API key.
 
